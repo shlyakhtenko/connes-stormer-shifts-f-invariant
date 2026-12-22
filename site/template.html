@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy &amp; rigidity · Lean formalization</title>
+<style>
+:root{--ink:#162d34;--dark:#102e35;--pine:#006950;--line:#d9e1df;--mute:#51676c;--paper:#fcfdfc;--soft:#f2f6f5;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #b9cac7;border-radius:6px;padding:9px 12px;min-height:44px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--pine)}:focus-visible{outline:3px solid #308bb2;outline-offset:3px}
+[hidden]{display:none!important} main,aside,.more,.entry,section{min-width:0}p{margin:0 0 12px}
+header{background:var(--dark);color:white}.wrap{max-width:1230px;padding:0 42px;margin:auto}
+#reload{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:9px 12px;border:1px solid #709d97;border-radius:6px;color:white;background:transparent;white-space:nowrap}
+#reload-help{padding:12px 0;color:#c7dedb;font-size:.92rem}
+#reload:hover{background:#31545a;border-color:#a1f1d3}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:19px 0;border-bottom:1px solid #416067;align-items:center;font-size:.875rem}
+.top strong{display:flex;gap:10px;align-items:center;letter-spacing:.08em;text-transform:uppercase;font-size:.8125rem}
+.top strong:before{content:'';width:11px;height:11px;border:2px solid #70d9b4;transform:rotate(45deg)}
+.top span{color:#c7dedb}.intro{position:relative;padding:36px 0 30px;overflow:hidden}
+h1,h2,.title,.formula{font-family:var(--serif);font-weight:normal}
+h1{font-size:clamp(2.6rem,5vw,4.6rem);letter-spacing:-.045em;line-height:1.04;margin:0 0 18px}
+.intro p{max-width:62%;font-size:1.125rem;color:#d5e8e4;line-height:1.45}
+.tree{position:absolute;right:2%;top:4%;width:28%;height:92%}
+.counts{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 35px;border-top:1px solid #416067;padding:14px 0 17px;font-size:.9375rem;color:#dbedeb}
+.counts b{font-size:1.5rem;color:#fff;font-weight:500;font-variant-numeric:tabular-nums;padding-right:4px}
+.counts a{color:#a1f1d3;margin-left:auto}.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(32px,5vw,82px);padding-top:35px}
+aside{font-size:.9rem}nav{display:grid;gap:1px}nav a{display:flex;color:var(--ink);text-decoration:none;gap:13px;padding:7px 4px;line-height:1.4;border-radius:3px}
+nav a:hover,.dep:hover{background:#e2efeb}nav span{color:#51736d;font-family:var(--mono);min-width:12px}
+h3{font-size:.8125rem;letter-spacing:.095em;color:var(--mute);text-transform:uppercase;margin:5px 0 12px}
+.audit{border-top:1px solid var(--line);margin-top:26px;padding-top:17px;color:var(--mute);overflow-wrap:anywhere}.audit b{color:var(--ink)}
+.tools{display:flex;gap:10px;align-items:center}.tools input{flex:1;min-width:0}
+#count{color:var(--mute);font-size:.875rem;margin:9px 0 0}
+h2{display:flex;align-items:baseline;gap:16px;line-height:1.2;font-size:1.95rem;margin:33px 0 14px;letter-spacing:-.025em}
+h2 small{font:500 .875rem var(--mono);letter-spacing:0;color:var(--pine);white-space:nowrap}
+section{border-bottom:1px solid var(--line);scroll-margin-top:25px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.entry{border-top:1px solid var(--line);scroll-margin-top:20px}
+.entry>summary{display:block;position:relative;padding:21px 42px 21px 3px}
+.entry>summary:after{content:'+';position:absolute;top:18px;right:7px;font-size:1.5rem;font-weight:300;color:var(--pine)}
+.entry[open]>summary:after{content:'−'}.entry>summary:hover .title{color:var(--pine)}
+.head,.links,.code summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ref{font-size:.875rem;font-weight:600;color:var(--pine)}.page{margin-left:auto;color:var(--mute);font-size:.8125rem}
+.title{display:block;font-size:1.45rem;line-height:1.25;margin-top:7px;letter-spacing:-.01em}
+.formula{display:block;font-size:1.32rem;line-height:1.5;margin:9px 0 4px;color:var(--pine)}
+sub,sup{font-size:68%}.claim{display:block;margin:9px 0 0;max-width:74ch;color:#3c555a}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:550;border-radius:5px;padding:3px 8px;line-height:1.3;background:#eaf0f1;color:#485e65}
+.badge:before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid currentColor;box-sizing:border-box}
+.checked{background:#d8f3e6;color:#006148}.checked:before{background:currentColor}
+.partial{background:#fdf0d2;color:#845000}.partial:before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.unbuilt{color:#804622;background:#f7e7df}.unbuilt:before{border-radius:1px}
+.more{padding:0 3px 20px}.more .claim{margin:0 0 16px}.more p{overflow-wrap:anywhere}.links{font-size:.9rem;color:var(--mute);margin:0 0 12px;gap:6px}
+.dep{padding:2px 7px;font: .875rem var(--mono);background:var(--soft);border-radius:4px;text-decoration:none}
+.code{background:var(--soft);border-radius:6px;margin-top:8px;padding:0 12px}.code summary{padding:11px 0}
+.code summary:after{content:'›';font-size:1.3rem;margin-left:auto;line-height:1}.code[open] summary:after{transform:rotate(90deg)}
+code,pre{font:.875rem/1.55 var(--mono);overflow-wrap:anywhere}.source{color:var(--mute);font-size:.8125rem;padding:0 0 10px;overflow-wrap:anywhere}
+pre{overflow:auto;background:var(--dark);color:#ebfaf4;padding:16px;margin:0 0 8px;border-radius:4px}
+#empty{padding:30px 0}footer{display:flex;justify-content:space-between;gap:12px;margin:34px auto 0;padding:20px 0 38px;color:var(--mute);font-size:.875rem}
+@media(max-width:850px){.wrap{padding:0 24px}.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:22px}
+aside{display:contents}nav{display:flex;gap:5px;overflow:auto;flex-wrap:nowrap;padding-bottom:6px}nav a{flex-shrink:0;background:var(--soft);padding:7px 10px;gap:6px}
+aside>h3{display:none}.audit{order:3;margin-top:4px}.counts{gap:8px 22px}.tree{right:0}.intro p{max-width:72%}}
+@media(max-width:590px){.wrap{padding:0 17px}.intro{padding:27px 0 18px}.intro p{max-width:100%;font-size:1rem}.tree{display:none}
+.top{font-size:.8rem}.top strong{font-size:.75rem}.top span{text-align:right}.counts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.875rem}
+.counts b{font-size:1.25rem}.counts a{margin:0}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.tools select{flex:1}
+.title{font-size:1.32rem}.formula{font-size:1.1rem}.entry>summary{padding-right:24px}.entry>summary:after{right:0}
+h2{font-size:1.6rem;gap:9px}.head{gap:7px}.code summary code{max-width:85%}footer{flex-wrap:wrap}}
+@media print{header{color:var(--ink);background:white}.intro p,.top span,.counts,.counts b{color:var(--ink)}aside,#reload,.tools,.tree,footer,#count,.counts a{display:none}.layout{display:block}.entry{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:white}}
+</style>
+</head>
+<body id="start">
+<header><div class="wrap">
+<div class="top"><strong>Lean formalization</strong><span>Manuscript · 22 December 2026</span>
+<a id="reload" href="https://github.com/shlyakhtenko/connes-stormer-shifts-f-invariant/blob/main/index.html?raw=1" target="_blank" rel="noopener noreferrer" title="Download the latest checked report from GitHub">↻ Download from GitHub</a></div>
+<div id="reload-help" role="status" hidden>Chat previews can stay on an older revision. If the latest report didn’t open, copy the Reload link or open index.html in the repository.</div>
+<div class="intro"><h1>Entropy &amp; rigidity</h1>
+<p>Entropy for free group actions and rigidity of Connes–Størmer shifts<br>Dima Shlyakhtenko</p>
+<svg viewBox="0 0 290 184" aria-hidden="true" class="tree" fill="none">
+<defs><g id="arm" stroke="currentColor" stroke-width="1.45"><path d="M0 0H53M53 0L84 -31M53 0H97M53 0L84 31M84 -31H106M84 -31V-54M84 -31L100 -47M97 0H122M97 0L113 -16M97 0L113 16M84 31V54M84 31H106M84 31L100 47"/>
+<g fill="currentColor"><circle cx="53" r="4"/><circle cx="84" cy="-31" r="3"/><circle cx="84" cy="31" r="3"/><circle cx="97" r="3"/><circle cx="122" r="2"/></g></g></defs>
+<g transform="translate(145 92) scale(.95 .70) rotate(45)"><use href="#arm" color="#80e4bb"/><use href="#arm" color="#6797a0" transform="rotate(90)"/><use href="#arm" color="#80e4bb" transform="rotate(180)"/><use href="#arm" color="#6797a0" transform="rotate(270)"/></g><circle cx="145" cy="92" r="4" fill="white"/></svg></div>
+<div class="counts"><span><b>@@NPROOFS@@</b> Lean proofs</span><span><b>@@CHECKED@@ / @@TOTAL@@</b> targets checked</span><span><b>@@PARTIAL@@</b> partial</span>
+<a href="#r1.1">Theorem 1.1 ↘</a></div></div></header>
+<div class="wrap"><div class="layout">
+<aside><h3>Contents</h3><nav aria-label="Sections">@@NAV@@</nav>
+<div class="audit"><h3>Verification</h3>
+<p><b>Lean @@CORE@@</b> · Checked</p>
+<p>Each checked declaration passed the build and axiom audit. Select a statement to inspect the code and its hypotheses.</p>
+<p><b>How to read the count</b></p><p>The count includes 37 manuscript targets and two free-group supplements, <a href="#r1.2a">Theorem 1.2a</a> and <a href="#r1.3a">Corollary 1.3a</a>. A partial result has checked steps and open obligations. An unbuilt result has source code awaiting verification.</p>
+<p>@@MAINNOTE@@</p>
+<p><b>Coverage</b></p><p>@@COVERAGE@@ <a href="#rB">Appendix B</a> treats the domain of the difference. <a href="#r7.2">Proposition 7.2</a> records the random embedding hypothesis.</p></div>
+</aside>
+<main>
+<div class="tools"><input type="search" id="query" placeholder="Search by number, topic or Lean name" aria-label="Search statements">
+<select id="filter" aria-label="Filter by status"><option value="">All statuses</option>@@FILTERS@@</select>
+<button type="button" id="toggle">Expand all</button></div>
+<div id="count" aria-live="polite">@@TOTAL@@ targets</div>
+<div id="empty" hidden>No matching statements. <button id="reset">Clear filters</button></div>
+@@SECTIONS@@
+</main></div>
+<footer><span>Source · Revised manuscript, 39 pages</span><a href="#start">Back to top ↑</a></footer></div>
+<script>
+const $=id=>document.getElementById(id), rows=Array.from(document.querySelectorAll('.entry'));
+$('reload').addEventListener('click',()=>{$('reload-help').hidden=false});
+const text=rows.map(el=>el.innerText+' '+el.textContent);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ø','o');
+const q=$('query'),f=$('filter'),toggle=$('toggle');
+function label(){
+ const visible=rows.filter(el=>!el.hidden);
+ toggle.textContent=visible.length&&visible.every(el=>el.open)?'Collapse all':'Expand all';
+ toggle.disabled=!visible.length;
+}
+function filter(){
+ const terms=norm(q.value).trim().split(/\s+/);
+ rows.forEach((el,i)=>{el.hidden=(f.value&&el.dataset.state!==f.value)||!terms.every(t=>norm(text[i]).includes(t))});
+ document.querySelectorAll('main section').forEach(s=>s.hidden=!s.querySelector('.entry:not([hidden])'));
+ const n=rows.filter(el=>!el.hidden).length;
+ $('empty').hidden=!!n;
+ $('count').textContent=n+' of '+rows.length+' targets';
+ label();
+}
+function reset(){f.value='';q.value='';filter()}
+q.addEventListener('input',filter);f.addEventListener('change',filter);$('reset').onclick=reset;
+toggle.onclick=()=>{const next=toggle.textContent==='Expand all';rows.filter(el=>!el.hidden).forEach(el=>el.open=next);label()};
+rows.forEach(el=>el.addEventListener('toggle',label));
+function go(hash){
+ const el=$(hash.slice(1));if(!el)return;
+ if(el.hidden)reset();
+ if(el.classList.contains('entry'))el.open=true;
+ el.scrollIntoView({block:'start'});
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=ev=>{
+ ev.preventDefault();const hash=a.getAttribute('href');
+ if(location.hash!==hash)location.hash=hash;
+ go(hash);
+});
+window.addEventListener('hashchange',()=>go(location.hash));
+filter();if(location.hash)go(location.hash);
+</script>
+</body>
+</html>
