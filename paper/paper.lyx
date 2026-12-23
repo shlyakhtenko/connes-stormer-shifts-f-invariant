@@ -1598,6 +1598,21 @@ The author used OpenAI’s ChatGPT in developing the results of this paper and i
  The key idea of using the coupling of the left and right actions in the definition of the invariant was suggested by ChatGPT.
 \end_layout
 
+\begin_layout Subsection*
+Acknowledgements
+\end_layout
+
+\begin_layout Standard
+This research was sponsored in part by the Army Research Office and was accomplished under Grant Number W911NF-25-1-0075.
+ The views and conclusions contained in this document are those of the authors and should not be interpreted as representing the official policies,
+ either expressed or implied,
+ of the Army Research Office or the U.S.
+ Government.
+ The U.S.
+ Government is authorized to reproduce and distribute reprints for Government purposes notwithstanding any copyright notation herein.
+ Research was also supported in part by NSF grant DMS-2348633.
+\end_layout
+
 \begin_layout Section
 Preliminaries:
  entropy calculations on a free group
@@ -3827,16 +3842,17 @@ c_{\Phi}(U)=\lim_{V\uparrow G}\big(L(U,V)-h_{\Psi}(V)\big),\qquad c_{\Psi}(V)=\l
 
 \end_inset
 
-
 The first limit formula requires only that 
 \begin_inset Formula $\Psi$
 \end_inset
 
- be generating, and the second only that 
+ be generating,
+ and the second only that 
 \begin_inset Formula $\Phi$
 \end_inset
 
- be generating. In either formula the channel on the side held fixed may be any channel from a finite-dimensional algebra into 
+ be generating.
+ In either formula the channel on the side held fixed may be any channel from a finite-dimensional algebra into 
 \begin_inset Formula $M$
 \end_inset
 
@@ -8223,7 +8239,8 @@ The left action
 \begin_inset Formula $\mathcal{M}_{E}$
 \end_inset
 
-, respectively.
+,
+ respectively.
  Indeed,
  for 
 \begin_inset Formula $x\ge0$
@@ -9556,7 +9573,7 @@ under which
 
  by the standard left representation on the first tensor factor.
  For every infinite 
-\begin_inset Formula $T\subseteq \mathcal{V}$
+\begin_inset Formula $T\subseteq\mathcal{V}$
 \end_inset
 
 ,
@@ -11492,7 +11509,7 @@ We shall apply the free group argument to the image of
  Thus
 \begin_inset Formula 
 \[
-\mathcal{V}_{s}(\iota)=\left\{ \iota(s)f_{j}:\iota(s)f_{j}\notin\bigcup_{k<j}C_{\iota}f_{k}\right\} ,\qquad \mathcal{V}(U)=\bigcup_{s\in U}\mathcal{V}_{s}(\iota).
+\mathcal{V}_{s}(\iota)=\left\{ \iota(s)f_{j}:\iota(s)f_{j}\notin\bigcup_{k<j}C_{\iota}f_{k}\right\} ,\qquad\mathcal{V}(U)=\bigcup_{s\in U}\mathcal{V}_{s}(\iota).
 \]
 
 \end_inset
@@ -11829,7 +11846,7 @@ The reason for using all of
  is the pair of inclusions 
 \begin_inset Formula 
 \begin{equation}
-X_{G\setminus \mathcal{V}}\subset P\subset Y_{G}',\qquad Y_{G\setminus \mathcal{V}}\subset Q\subset X_{G}'.\label{eq:exterior}
+X_{G\setminus\mathcal{V}}\subset P\subset Y_{G}',\qquad Y_{G\setminus\mathcal{V}}\subset Q\subset X_{G}'.\label{eq:exterior}
 \end{equation}
 
 \end_inset
@@ -12384,7 +12401,7 @@ nolink "false"
 
 ,
  since 
-\begin_inset Formula $e\in \mathcal{V}_{e}$
+\begin_inset Formula $e\in\mathcal{V}_{e}$
 \end_inset
 
 .
@@ -12704,7 +12721,7 @@ Enumerate
 
 .
  Thus 
-\begin_inset Formula $K_{n}\subset \mathcal{V}^{(n)}(\iota)\uparrow G$
+\begin_inset Formula $K_{n}\subset\mathcal{V}^{(n)}(\iota)\uparrow G$
 \end_inset
 
 .
@@ -12798,7 +12815,7 @@ nolink "false"
 \end_inset
 
  such that 
-\begin_inset Formula $y\in \mathcal{V}^{(n)}(\iota)$
+\begin_inset Formula $y\in\mathcal{V}^{(n)}(\iota)$
 \end_inset
 
 .
@@ -12850,7 +12867,6 @@ In each of the indicated representations the projection at
 \end_inset
 
  is given by
-
 \begin_inset Formula 
 \[
 \Pi_{y}^{\iota}=\bigvee_{K\subset G\text{ finite}}\Pi_{\{y\}\cup(C_{\iota}\setminus K)}.
@@ -12858,16 +12874,17 @@ In each of the indicated representations the projection at
 
 \end_inset
 
-
-Indeed, 
-\begin_inset Formula $C_{\iota}\subset \mathcal{V}^{(n)}(\iota)$
+Indeed,
+ 
+\begin_inset Formula $C_{\iota}\subset\mathcal{V}^{(n)}(\iota)$
 \end_inset
 
  for every 
 \begin_inset Formula $n$
 \end_inset
 
-. By Lemma
+.
+ By Lemma
 \begin_inset space ~
 \end_inset
 
@@ -12882,7 +12899,8 @@ nolink "false"
 
 \end_inset
 
-, the projections on the right increase with 
+,
+ the projections on the right increase with 
 \begin_inset Formula $K$
 \end_inset
 
@@ -12890,7 +12908,8 @@ nolink "false"
 \begin_inset Formula $\{y\}\cup(C_{\iota}\setminus K)$
 \end_inset
 
- and as the identity elsewhere. On a tensor basis vector of finite support they therefore agree with the projection at 
+ and as the identity elsewhere.
+ On a tensor basis vector of finite support they therefore agree with the projection at 
 \begin_inset Formula $y$
 \end_inset
 
@@ -12898,7 +12917,8 @@ nolink "false"
 \begin_inset Formula $K$
 \end_inset
 
- contains the support. This proves the formula and hence independence of 
+ contains the support.
+ This proves the formula and hence independence of 
 \begin_inset Formula $n$
 \end_inset
 
@@ -12937,7 +12957,8 @@ Taking
 \begin_inset Formula $\Pi_{y}^{\iota}$
 \end_inset
 
- as an increasing strong limit of measurable projections, since 
+ as an increasing strong limit of measurable projections,
+ since 
 \begin_inset CommandInset ref
 LatexCommand eqref
 reference "eq:central"
@@ -12948,7 +12969,9 @@ nolink "false"
 
 \end_inset
 
- can be tested on countable dense families of local centralizer unitaries. Finally, 
+ can be tested on countable dense families of local centralizer unitaries.
+ Finally,
+ 
 \begin_inset Formula $C_{\iota_{s}}=g^{-1}C_{\iota}$
 \end_inset
 
@@ -12963,7 +12986,8 @@ nolink "false"
 
 \end_inset
 
-. Conjugating the supremum by 
+.
+ Conjugating the supremum by 
 \begin_inset Formula $U_{g^{-1}}$
 \end_inset
 
@@ -13037,7 +13061,7 @@ name "lem:spectral-support"
 ,
 \begin_inset Formula 
 \begin{equation}
-|\mathcal{S}\cap \mathcal{V}^{(n)}(\iota)|<\infty\quad\text{for all }n,\quad\mu_{\iota,\xi}\text{-almost surely}.\label{eq:finitestrips}
+|\mathcal{S}\cap\mathcal{V}^{(n)}(\iota)|<\infty\quad\text{for all }n,\quad\mu_{\iota,\xi}\text{-almost surely}.\label{eq:finitestrips}
 \end{equation}
 
 \end_inset
@@ -13078,12 +13102,12 @@ Fix
 \end_inset
 
  with 
-\begin_inset Formula $y\in \mathcal{V}^{(n)}(\iota)$
+\begin_inset Formula $y\in\mathcal{V}^{(n)}(\iota)$
 \end_inset
 
 .
  Thus the spectral projection of the event 
-\begin_inset Formula $|\mathcal{S}\cap \mathcal{V}^{(n)}(\iota)|<\infty$
+\begin_inset Formula $|\mathcal{S}\cap\mathcal{V}^{(n)}(\iota)|<\infty$
 \end_inset
 
  is the identity.
@@ -13124,7 +13148,7 @@ Indeed,
 \end_inset
 
  with 
-\begin_inset Formula $U\subset \mathcal{V}^{(n)}(\iota)$
+\begin_inset Formula $U\subset\mathcal{V}^{(n)}(\iota)$
 \end_inset
 
 .
@@ -13424,7 +13448,7 @@ nolink "false"
  such that
 \begin_inset Formula 
 \[
-\mathcal{S}\cap(\mathcal{V}^{(j)}(\iota)\setminus \mathcal{V}^{(j-1)}(\iota))\ne\varnothing.
+\mathcal{S}\cap(\mathcal{V}^{(j)}(\iota)\setminus\mathcal{V}^{(j-1)}(\iota))\ne\varnothing.
 \]
 
 \end_inset
@@ -16418,12 +16442,12 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
-For the second equality, strong subadditivity and the fact that 
+For the second equality,
+ strong subadditivity and the fact that 
 \begin_inset Formula $Z_{F}$
 \end_inset
 
  is classical give
-
 \begin_inset Formula 
 \[
 \begin{aligned}0 & \le H(Y_{V}\mid X_{U})-H(Y_{V}\mid X_{U},Z_{F})\\
@@ -16434,7 +16458,6 @@ For the second equality, strong subadditivity and the fact that
 
 \end_inset
 
-
 For each fixed 
 \begin_inset Formula $F$
 \end_inset
@@ -16443,16 +16466,18 @@ For each fixed
 \begin_inset Formula $U\uparrow G$
 \end_inset
 
-. Since both conditional entropies in the first line decrease with 
+.
+ Since both conditional entropies in the first line decrease with 
 \begin_inset Formula $U$
 \end_inset
 
-, their infima over 
+,
+ their infima over 
 \begin_inset Formula $U$
 \end_inset
 
- agree. Thus
-
+ agree.
+ Thus
 \begin_inset Formula 
 \[
 \inf_{U,F}H(Y_{V}\mid X_{U},Z_{F})=\inf_{U}H(Y_{V}\mid X_{U}).
@@ -16460,12 +16485,12 @@ For each fixed
 
 \end_inset
 
-
 Keeping 
 \begin_inset Formula $Y_{V}$
 \end_inset
 
- fixed, we may by Lemma
+ fixed,
+ we may by Lemma
 \begin_inset space ~
 \end_inset
 
@@ -16484,12 +16509,13 @@ nolink "false"
 \begin_inset Formula $\Phi$
 \end_inset
 
- on the left by the product generating channel. Denoting its observations by 
+ on the left by the product generating channel.
+ Denoting its observations by 
 \begin_inset Formula $Y'_{W},Z'_{W}$
 \end_inset
 
-, we obtain
-
+,
+ we obtain
 \begin_inset Formula 
 \[
 \begin{aligned}\inf_{U}H(Y_{V}\mid X_{U}) & =\inf_{W}H(Y_{V}\mid Y'_{W},Z'_{W})\\
@@ -16499,8 +16525,8 @@ nolink "false"
 
 \end_inset
 
-
-Indeed, the joint state is the product of the pairing of 
+Indeed,
+ the joint state is the product of the pairing of 
 \begin_inset Formula $Y_{V}$
 \end_inset
 
@@ -16516,7 +16542,8 @@ Indeed, the joint state is the product of the pairing of
 \begin_inset Formula $Z'_{W}$
 \end_inset
 
-, and the last equality follows from Lemma
+,
+ and the last equality follows from Lemma
 \begin_inset space ~
 \end_inset
 
