@@ -16820,7 +16820,7 @@ Dynamical entropy of
 \begin_inset Formula $C^{*}$
 \end_inset
 
- algebras
+-algebras and von Neumann algebras
 \emph default
 ,
  Comm.
@@ -17067,7 +17067,7 @@ literal "false"
  Kosaki,
  
 \emph on
-Relative entropy of states.
+Relative entropy of states:
  A variational expression
 \emph default
 ,
