@@ -1,0 +1,38 @@
+name: Build paper PDF
+
+on:
+  push:
+    paths:
+      - 'paper/paper.tex'
+      - 'paper/paper.lyx'
+      - '.github/workflows/build-paper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended texlive-lang-european
+      - name: Compile paper
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error paper.tex
+      - name: Confirm PDF output
+        run: |
+          test -s paper/paper.pdf
+          pdfinfo paper/paper.pdf | grep '^Pages:'
+      - name: Commit updated PDF
+        run: |
+          git add paper/paper.pdf
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate paper PDF after bibliography corrections'
+            git push
+          fi
