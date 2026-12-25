@@ -1,6 +1,20 @@
 # Statement review
 
-The reference is the 22 December 2026 export in `paper`. The working LyX file matches the archived source. README.md records both source hashes.
+The statement-review reference is the 22 December 2026 export at commit `6fcdaa67af4f44ffee0523e966f80f979345ea0c`. The original manuscript source SHA-256 values were:
+
+- `paper/paper.lyx`: `9d482c21072595ca109e06cbe7463689886ff498db8d45a09f6aba461a0ff04e`
+- `paper/paper.tex`: `2d4748f2350d874f1dd494563b33949d06114bcf629f84aff6d9de7976ed8fa4`
+
+README.md records the two current source hashes.
+
+## Provenance review of the December 23 UTC revision
+
+Compared the reviewed source above with commit `19111d4981fedb18078fa50964e46d004673cf8f`, following the acknowledgements and bibliography merge (`efe2850287421bad9a2cc2ab716a70f95e71d4c4`). Both original source hashes were reproduced.
+
+- The TeX changes are the added ARO and NSF acknowledgements, the corrected Connes–Narnhofer–Thirring title and the punctuation correction in the Kosaki title. Citation keys are unchanged.
+- The LyX changes are the corresponding editorial edits plus text wrapping, blank lines and insignificant spaces after TeX control words in mathematical passages. No mathematical statement, hypothesis, formula, proof or numbering changed.
+- Both PDFs have 39 pages, but pagination within the paper changed. The dashboard and `targets.json` retain the page references of the [reviewed December 22 PDF](https://github.com/shlyakhtenko/connes-stormer-shifts-f-invariant/blob/6fcdaa67af4f44ffee0523e966f80f979345ea0c/paper/paper.pdf).
+- The `Entropy/` tree, `Entropy.lean`, Lean/Mathlib pins, `targets.json` and `proofs.json` are identical at the two commits. Consequently the existing 2,970-declaration audit and all 39 target statuses are retained, including the explicit Gaboriau–Lyons input for the general nonamenable case. This is a source-diff review, not a new Lean audit.
 
 The TeX source contains 36 numbered theorem, lemma, proposition, corollary and definition environments. Appendix B adds one unnumbered pair of examples. The free-group specializations 1.2a and 1.3a bring the dashboard total to 39. STATUS.md maps each target to its main Lean declaration. The dashboard lists the supporting declarations as well. Some targets have several parts proved separately, particularly Lemma 5.1.
 
